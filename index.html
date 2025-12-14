@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#003ecc">
+        <link href="./resources/swd.min.css" rel="stylesheet">
+        <link href="style.css" rel="stylesheet">
+        <script src="./resources/swd.min.js"></script>
+        <script src="script.js"></script>
+        <title>esvege</title>
+    </head>
+    <body>
+
+        <div class="container">
+
+            <div class="tools">
+                <svg-toolbar class="tools__main"></svg-toolbar>
+                <div class="tools__addition">
+                    <button class="ghost"><swd-icon class="layer-icon"></swd-icon></button>
+                    <button class="ghost" onclick="editor.download()"><swd-icon class="download-icon"></swd-icon></button>
+                </div>
+            </div>
+
+            <svg-layer class="layer"></svg-layer>
+            <svg-viewport id="viewport" class="viewport">
+
+                <button onclick="swd.query('#creation-dialog').show()">New SVG</button>
+
+                <div class="viewport__board" hidden></div>
+
+            </svg-viewport>
+            <svg-options class="grid-cols-2 options"></svg-options>
+
+        </div>
+
+        <swd-dialog id="creation-dialog">
+            <swd-card>
+                <div class="flex flex-space-between">
+                    <h4>Create a new SVG</h4>
+                    <button class="ghost" onclick="swd.query('#creation-dialog').hide()"><swd-icon class="close-icon"></swd-icon></button>
+                </div>
+                <form onsubmit="editor.createSVG(event); swd.query('#creation-dialog').hide()">
+                    <div class="flex">
+                        <swd-input>
+                            <label for="creation-height">Heigh</label>
+                            <input name="height" type="number" required>
+                        </swd-input>
+                        <swd-input>
+                            <label for="creation-width">Width</label>
+                            <input name="width" type="number" required>
+                        </swd-input>
+                    </div>
+                    <input class="width-100" type="submit" value="Create">
+                </form>
+            </swd-card>
+        </swd-dialog>
+
+    </body>
+</html>
